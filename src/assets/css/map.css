@@ -1,0 +1,263 @@
+.map-page {
+  background: linear-gradient(to bottom, #f8f9fa 0%, #fff 100%);
+  min-block-size: calc(100vh - 100px);
+}
+
+.bg-gradient-primary {
+  background: linear-gradient(135deg, #696cff 0%, #8789ff 100%);
+  color: white;
+}
+
+.bg-gradient-primary-soft {
+  background: linear-gradient(135deg, rgba(105, 108, 255, 8%) 0%, rgba(135, 137, 255, 12%) 100%);
+}
+
+.map-card {
+  overflow: hidden;
+  border-radius: 16px;
+}
+
+.map-container {
+  position: relative;
+  z-index: 1;
+  overflow: hidden;
+  border-radius: 16px;
+  block-size: 600px;
+  inline-size: 100%;
+}
+
+/* Ensure Leaflet map renders correctly */
+/* stylelint-disable-next-line selector-pseudo-class-no-unknown */
+:deep(.map-container .leaflet-container) {
+  background: #f0f0f0;
+  block-size: 100%;
+  inline-size: 100%;
+}
+
+/* stylelint-disable-next-line selector-pseudo-class-no-unknown */
+:deep(.map-container .leaflet-pane) {
+  z-index: auto !important;
+}
+
+/* stylelint-disable-next-line selector-pseudo-class-no-unknown */
+:deep(.map-container .leaflet-tile-pane) {
+  z-index: 2 !important;
+}
+
+/* stylelint-disable-next-line selector-pseudo-class-no-unknown */
+:deep(.map-container .leaflet-overlay-pane) {
+  z-index: 4 !important;
+}
+
+/* stylelint-disable-next-line selector-pseudo-class-no-unknown */
+:deep(.map-container .leaflet-marker-pane) {
+  z-index: 5 !important;
+}
+
+/* stylelint-disable-next-line selector-pseudo-class-no-unknown */
+:deep(.map-container .leaflet-popup-pane) {
+  z-index: 6 !important;
+}
+
+.map-loading {
+  position: absolute;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  /* stylelint-disable-next-line property-no-vendor-prefix */
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  background: linear-gradient(135deg, rgba(105, 108, 255, 5%) 0%, rgba(135, 137, 255, 5%) 100%);
+  inset: 0;
+}
+
+.map-overlay {
+  position: absolute;
+  z-index: 1000;
+  display: flex;
+  gap: 8px;
+  inset-block-start: 16px;
+  inset-inline-start: 16px;
+}
+
+.search-section {
+  /* stylelint-disable-next-line property-no-vendor-prefix */
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  background: rgba(var(--v-theme-surface), 0.5);
+}
+
+.search-results {
+  position: relative;
+  z-index: 1000;
+  border-radius: 12px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 12%);
+  max-block-size: 400px;
+  overflow-y: auto;
+}
+
+.search-result-item {
+  border-block-end: 1px solid rgba(var(--v-theme-surface), 0.5);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.search-result-item:last-child {
+  border-block-end: none;
+}
+
+.search-result-item:hover {
+  background: linear-gradient(90deg, rgba(105, 108, 255, 5%) 0%, transparent 100%);
+  transform: translateX(4px);
+}
+
+.points-card,
+.distance-card {
+  overflow: hidden;
+  border-radius: 12px;
+}
+
+.point-item {
+  animation: slide-in 0.3s ease-out;
+  border-inline-start: 3px solid transparent;
+  cursor: grab;
+  transition: all 0.2s ease;
+}
+
+.point-item:hover {
+  background: rgba(var(--v-theme-primary), 0.04);
+  border-inline-start-color: currentcolor;
+}
+
+.point-item.selected-point {
+  background: rgba(var(--v-theme-primary), 0.08);
+  border-inline-start-color: rgb(var(--v-theme-primary));
+}
+
+.point-item:active {
+  cursor: grabbing;
+  opacity: 0.8;
+}
+
+.route-segment {
+  animation: slide-in 0.3s ease-out;
+  background: rgba(var(--v-theme-surface), 0.5);
+  transition: all 0.2s ease;
+}
+
+.route-segment:hover {
+  background: rgba(var(--v-theme-primary), 0.06);
+  transform: translateX(4px);
+}
+
+.stat-box {
+  transition: all 0.3s ease;
+}
+
+.stat-box:hover {
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 10%);
+  transform: translateY(-4px);
+}
+
+.bg-success-subtle {
+  background: rgba(var(--v-theme-success), 0.08);
+}
+
+.bg-info-subtle {
+  background: rgba(var(--v-theme-info), 0.08);
+}
+
+.bg-warning-subtle {
+  background: rgba(var(--v-theme-warning), 0.08);
+}
+
+.bg-primary-subtle {
+  background: rgba(var(--v-theme-primary), 0.08);
+}
+
+.instructions-card {
+  border-radius: 12px;
+}
+
+/* Custom marker icon */
+/* stylelint-disable-next-line selector-pseudo-class-no-unknown */
+:deep(.custom-marker) {
+  border: none !important;
+  background: transparent !important;
+}
+
+/* Hide Leaflet routing control */
+/* stylelint-disable-next-line selector-pseudo-class-no-unknown */
+:deep(.leaflet-routing-container) {
+  display: none !important;
+}
+
+/* stylelint-disable-next-line selector-pseudo-class-no-unknown */
+:deep(.leaflet-routing-collapse-btn) {
+  display: none !important;
+}
+
+/* Custom scrollbar */
+.points-card::-webkit-scrollbar,
+.distance-card::-webkit-scrollbar,
+.search-results::-webkit-scrollbar {
+  inline-size: 6px;
+}
+
+.points-card::-webkit-scrollbar-track,
+.distance-card::-webkit-scrollbar-track,
+.search-results::-webkit-scrollbar-track {
+  border-radius: 3px;
+  background: rgba(var(--v-theme-surface), 0.1);
+}
+
+.points-card::-webkit-scrollbar-thumb,
+.distance-card::-webkit-scrollbar-thumb,
+.search-results::-webkit-scrollbar-thumb {
+  border-radius: 3px;
+  background: rgba(var(--v-theme-primary), 0.3);
+}
+
+.points-card::-webkit-scrollbar-thumb:hover,
+.distance-card::-webkit-scrollbar-thumb:hover,
+.search-results::-webkit-scrollbar-thumb:hover {
+  background: rgba(var(--v-theme-primary), 0.5);
+}
+
+/* Responsive */
+@media (max-width: 1280px) {
+  .map-container {
+    block-size: 500px;
+  }
+}
+
+@media (max-width: 960px) {
+  .map-container {
+    block-size: 400px;
+  }
+}
+
+@media (max-width: 600px) {
+  .map-container {
+    block-size: 350px;
+  }
+
+  .map-page {
+    min-block-size: auto;
+  }
+}
+
+/* Animation */
+@keyframes slide-in {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
